@@ -75,8 +75,15 @@ def main():
     reduced = simplyfy_equation(left_parsed, right_parsed)
 
     exps = sorted(reduced.keys())
-    parts = [f"{reduced[e]} * X^{e}" for e in exps]
-    print("Reduced form:", " + ".join(parts), "= 0")
+    parts = []
+    for e in exps:
+        coef = reduced[e]
+        if coef < 0:
+            parts.append(f"- {abs(coef)} * X^{e}")
+        else:
+            parts.append(f"+ {coef} * X^{e}")
+    reduced_form = " ".join(parts).lstrip("+ ").strip() + " = 0"
+    print("Reduced form:", reduced_form)
 
     nonzero = [e for e in exps if reduced[e] != 0]
     deg = max(nonzero) if nonzero else 0
